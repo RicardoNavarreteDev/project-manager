@@ -1,0 +1,327 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&family=Teko:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --paper: #e7edf2;
+    --paper-strong: #d8e1e8;
+    --ink: #112031;
+    --ink-soft: #486072;
+    --line: rgba(17, 32, 49, 0.14);
+    --panel: rgba(246, 249, 252, 0.8);
+    --panel-strong: rgba(255, 255, 255, 0.92);
+    --teal: #2f7f79;
+    --teal-deep: #245f5b;
+    --brass: #c78b3b;
+    --rust: #b65a3c;
+  }
+
+  html {
+    background-color: var(--paper);
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top left, rgba(47, 127, 121, 0.16), transparent 32%),
+      linear-gradient(180deg, #eef3f7 0%, var(--paper) 100%);
+    color: var(--ink);
+    font-family: "Manrope", sans-serif;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: rgba(47, 127, 121, 0.18);
+    color: var(--ink);
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .brand-mark {
+    @apply inline-flex flex-col items-start;
+  }
+
+  .brand-mark__eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    letter-spacing: 0.28em;
+    color: var(--teal);
+    @apply text-[10px] uppercase;
+  }
+
+  .brand-mark__name {
+    font-family: "Teko", sans-serif;
+    letter-spacing: 0.08em;
+    line-height: 0.9;
+    color: var(--ink);
+    @apply text-5xl sm:text-6xl;
+  }
+
+  .brand-mark__subline {
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--ink-soft);
+    @apply mt-1 text-[11px] uppercase tracking-[0.2em];
+  }
+
+  .auth-page-title {
+    font-family: "Teko", sans-serif;
+    letter-spacing: 0.03em;
+    line-height: 0.9;
+    color: var(--ink);
+    @apply text-4xl sm:text-5xl;
+  }
+
+  .auth-page-copy {
+    color: var(--ink-soft);
+    @apply mt-3 max-w-xl text-base leading-7;
+  }
+
+  .auth-page-copy strong {
+    color: var(--teal-deep);
+    @apply font-extrabold;
+  }
+
+  .auth-form-panel {
+    background: var(--panel-strong);
+    border: 1px solid rgba(17, 32, 49, 0.08);
+    box-shadow: 0 22px 60px rgba(17, 32, 49, 0.08);
+    @apply mt-6 space-y-5 rounded-[28px] p-5 sm:p-6;
+  }
+
+  .auth-field-group {
+    @apply flex flex-col gap-3;
+  }
+
+  .auth-label {
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--ink);
+    @apply text-xs uppercase tracking-[0.18em];
+  }
+
+  .auth-input {
+    border: 1px solid rgba(17, 32, 49, 0.12);
+    background-color: rgba(255, 255, 255, 0.78);
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    @apply w-full rounded-2xl px-4 py-3 text-base placeholder:text-slate-400;
+  }
+
+  .auth-input:hover {
+    border-color: rgba(17, 32, 49, 0.22);
+  }
+
+  .auth-input:focus {
+    border-color: rgba(47, 127, 121, 0.48);
+    box-shadow: 0 0 0 4px rgba(47, 127, 121, 0.12);
+  }
+
+  .auth-submit {
+    background-color: var(--ink);
+    color: white;
+    @apply w-full rounded-2xl px-4 py-3 text-base font-extrabold;
+  }
+
+  .auth-submit:hover {
+    background-color: #1a3149;
+    transform: translateY(-1px);
+  }
+
+  .auth-links {
+    @apply mt-6 flex flex-col gap-2;
+  }
+
+  .auth-link {
+    color: var(--ink-soft);
+    @apply text-sm leading-6;
+  }
+
+  .auth-link:hover {
+    color: var(--teal-deep);
+  }
+
+  .auth-link strong {
+    @apply font-extrabold;
+  }
+
+  .auth-pin-field {
+    font-family: "Teko", sans-serif;
+    color: var(--ink);
+    border: 1px solid rgba(17, 32, 49, 0.12);
+    background-color: rgba(255, 255, 255, 0.88);
+    @apply h-14 w-11 rounded-2xl text-center text-3xl sm:h-16 sm:w-14 sm:text-4xl;
+  }
+
+  .auth-pin-field:focus {
+    border-color: rgba(47, 127, 121, 0.48);
+    box-shadow: 0 0 0 4px rgba(47, 127, 121, 0.12);
+  }
+
+  .page-shell {
+    @apply mx-auto max-w-5xl;
+  }
+
+  .page-hero {
+    @apply rounded-[36px] border border-slate-900/10 bg-[rgba(246,249,252,0.82)] px-6 py-8 shadow-[0_24px_70px_rgba(17,32,49,0.07)] backdrop-blur-xl sm:px-8 lg:px-10;
+  }
+
+  .page-eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    @apply text-[11px] uppercase tracking-[0.24em] text-slate-500;
+  }
+
+  .page-title {
+    font-family: "Teko", sans-serif;
+    color: var(--ink);
+    @apply mt-4 text-5xl uppercase leading-[0.88] tracking-[0.04em] sm:text-6xl;
+  }
+
+  .page-copy {
+    color: var(--ink-soft);
+    @apply mt-4 max-w-2xl text-base leading-7 sm:text-lg;
+  }
+
+  .section-title {
+    font-family: "Teko", sans-serif;
+    color: var(--ink);
+    @apply text-4xl uppercase leading-[0.9] tracking-[0.04em] sm:text-5xl;
+  }
+
+  .section-copy {
+    color: var(--ink-soft);
+    @apply mt-2 text-base leading-7;
+  }
+
+  .action-row {
+    @apply mt-6 flex flex-col gap-3 sm:flex-row;
+  }
+
+  .button-primary {
+    background-color: var(--ink);
+    color: white;
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-extrabold uppercase tracking-[0.14em] shadow-lg shadow-slate-900/10;
+  }
+
+  .button-primary:hover {
+    background-color: #1a3149;
+    transform: translateY(-1px);
+  }
+
+  .button-secondary {
+    color: var(--ink);
+    background-color: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(17, 32, 49, 0.12);
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-extrabold uppercase tracking-[0.14em];
+  }
+
+  .button-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.94);
+    border-color: rgba(17, 32, 49, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .panel-surface {
+    @apply rounded-[32px] border border-slate-900/10 bg-[rgba(255,255,255,0.82)] p-6 shadow-[0_20px_60px_rgba(17,32,49,0.06)] backdrop-blur-xl sm:p-8;
+  }
+
+  .form-panel {
+    @apply mt-8 rounded-[32px] border border-slate-900/10 bg-[rgba(255,255,255,0.86)] p-6 shadow-[0_22px_60px_rgba(17,32,49,0.08)] backdrop-blur-xl sm:p-8;
+  }
+
+  .form-stack {
+    @apply space-y-5;
+  }
+
+  .form-field {
+    @apply flex flex-col gap-3;
+  }
+
+  .form-label {
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--ink);
+    @apply text-xs uppercase tracking-[0.18em];
+  }
+
+  .form-input {
+    border: 1px solid rgba(17, 32, 49, 0.12);
+    background-color: rgba(255, 255, 255, 0.78);
+    color: var(--ink);
+    @apply w-full rounded-2xl px-4 py-3 text-base placeholder:text-slate-400;
+  }
+
+  .form-input:hover {
+    border-color: rgba(17, 32, 49, 0.22);
+  }
+
+  .form-input:focus {
+    border-color: rgba(47, 127, 121, 0.48);
+    box-shadow: 0 0 0 4px rgba(47, 127, 121, 0.12);
+  }
+
+  .modal-panel {
+    @apply w-full max-w-4xl transform overflow-hidden rounded-[32px] border border-slate-900/10 bg-[rgba(246,249,252,0.96)] p-8 text-left align-middle shadow-[0_40px_120px_rgba(17,32,49,0.24)] backdrop-blur-xl transition-all sm:p-10 lg:p-12;
+  }
+
+  .modal-title {
+    font-family: "Teko", sans-serif;
+    color: var(--ink);
+    @apply text-5xl uppercase leading-[0.9] tracking-[0.04em];
+  }
+
+  .modal-copy {
+    color: var(--ink-soft);
+    @apply mt-3 max-w-2xl text-base leading-7;
+  }
+
+  .detail-list-card {
+    @apply rounded-[30px] border border-slate-900/10 bg-[rgba(255,255,255,0.82)] px-5 py-6 shadow-[0_20px_60px_rgba(17,32,49,0.06)] backdrop-blur-xl sm:px-6;
+  }
+
+  .utility-pill {
+    font-family: "IBM Plex Mono", monospace;
+    @apply inline-flex rounded-full px-4 py-1 text-[11px] uppercase tracking-[0.2em];
+  }
+
+  .tab-shell {
+    @apply mb-10 rounded-[28px] border border-slate-900/10 bg-[rgba(255,255,255,0.72)] p-2 shadow-[0_14px_40px_rgba(17,32,49,0.05)] backdrop-blur-xl;
+  }
+
+  .tab-link {
+    @apply inline-flex items-center rounded-[22px] px-4 py-3 text-sm font-semibold transition-colors;
+  }
+
+  .error-banner {
+    background-color: rgba(182, 90, 60, 0.12);
+    color: #8c3f26;
+    border: 1px solid rgba(182, 90, 60, 0.18);
+    @apply rounded-2xl px-4 py-3 text-sm font-semibold;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
